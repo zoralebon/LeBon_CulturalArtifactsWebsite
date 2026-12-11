@@ -1,0 +1,277 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+:root {
+    --green: #08743e;
+    --cream: #f8f5ec;
+    --beige: #d9c6a5;
+    --ink: #24332b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Lato', sans-serif;
+    line-height: 1.65;
+}
+
+h1, h2, h3, .brand {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+}
+
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.site-header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.brand {
+    color: var(--green);
+    font-size: 4rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-header p {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+/* ==============================
+   NAVIGATION
+============================== */
+
+nav {
+    background-color: var(--green);
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+}
+
+nav ul li a:hover {
+    background-color: var(--cream);
+    color: var(--green);
+}
+
+/* ==============================
+   HOMEPAGE GRID
+============================== */
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+
+.home-grid {
+    display: grid;
+    gap: 30px;
+}
+
+/* Hero Section */
+
+.hero {
+    display: grid;
+    align-items: center;
+    min-height: 320px;
+    padding: 30px;
+    color: white;
+
+    background-image:
+        linear-gradient(
+            rgba(14, 40, 26, 0.85),
+            rgba(14, 40, 26, 0.65)
+        ),
+        url("../images/runner.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+}
+
+.hero p {
+    max-width: 600px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: var(--cream);
+    color: var(--green);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.button:hover {
+    background-color: var(--beige);
+}
+
+/* ==============================
+   PRODUCT GRID - MOBILE FIRST
+============================== */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+figure {
+    margin: 0;
+    background-color: white;
+    border: 1px solid #ded8c9;
+}
+
+figure img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+figcaption {
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.product-text {
+    background-color: #eee6d7;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+/* ==============================
+   INTERIOR PAGE GRID
+============================== */
+
+.interior-grid {
+    display: grid;
+    grid-template-areas:
+        "main"
+        "sidebar";
+    gap: 25px;
+}
+
+.main-content {
+    grid-area: main;
+    min-width: 0;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: #eee6d7;
+    padding: 25px;
+}
+
+.sidebar a {
+    color: var(--green);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    background-color: var(--ink);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ==============================
+   BREAKPOINT 1: TABLET
+============================== */
+
+@media screen and (min-width: 600px) {
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+}
+
+/* ==============================
+   BREAKPOINT 2: DESKTOP
+============================== */
+
+@media screen and (min-width: 900px) {
+
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .interior-grid {
+        grid-template-columns: 1fr 3fr;
+        grid-template-areas: "sidebar main";
+    }
+
+    .main-content .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+}
+
+/* ==============================
+   BREAKPOINT 3: LARGE DESKTOP
+============================== */
+
+@media screen and (min-width: 1200px) {
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .product-grid {
+        gap: 30px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 60px;
+    }
+}
